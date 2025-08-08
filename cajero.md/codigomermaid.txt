@@ -1,0 +1,24 @@
+---
+config:
+      theme: redux
+---
+flowchart TD
+    A([Inicio]) --> B[Definir variables y asignar valores iniciales<br>saldo=1000<br>tarjetaCorrec=4455667788<br>pinCorrec=123]
+    B --> C[/Ingrese su número de tarjeta/]
+    C --> D[/Ingrese su PIN/]
+    D --> E{¿Tarjeta y PIN correctos?}
+    
+    E -->|Sí|F[Bienvenido]
+    E -->|No|M[/Tarjeta o PIN inválidos/]
+    
+    F --> G[/Ingrese monto a retirar/]
+    G --> H{¿Monto <= saldo?}
+    
+    H -->|Sí|I[Retire su dinero<br>saldo = saldo - retiro]
+    H -->|No|L[/Fondos insuficientes<br>Saldo disponible/]
+    
+    I --> J[/Mostrar saldo final/]
+    
+    M --> K([Fin])
+    J --> K
+    L --> K
